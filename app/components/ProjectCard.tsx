@@ -5,11 +5,13 @@ interface ProjectCardProps {
     description: string;
     tags: string[];
     link?: string;
+    image?: string;
 }
 
-const ProjectCard = ({ title, description, tags, link }: ProjectCardProps) => {
+const ProjectCard = ({ title, description, tags, link, image }: ProjectCardProps) => {
     return (
         <div className={styles.card}>
+            {image && <img src={image} alt={title} className={styles.image} />}
             <h3 className={styles.title}>{title}</h3>
             <p className={styles.description}>{description}</p>
             <div className={styles.tags}>
@@ -19,7 +21,7 @@ const ProjectCard = ({ title, description, tags, link }: ProjectCardProps) => {
             </div>
             {link && (
                 <a href={link} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                    View Project &rarr;
+                    View Paper &rarr;
                 </a>
             )}
         </div>

@@ -1,43 +1,304 @@
 .homeContainer {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  /* Let flow naturally */
+  width: 100%;
+  /* No internal scroll, let viewport handle it */
 }
 
-.hero {
-  min-height: 80vh;
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Center content vertically */
+  gap: 2rem;
+  width: 100%;
+  flex-grow: 1;
+  /* Take available space */
+}
+
+.title {
+  font-size: 8rem;
+  font-weight: 800;
+  /* Bolder */
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.heroNav {
+  position: absolute;
+  top: 3rem;
+  width: 100%;
+  /* Full width for centering */
+  display: flex;
+  justify-content: center;
+  /* Center items */
+  gap: 4rem;
+  /* Wider gap for cleaner look */
+  z-index: 10;
+}
+
+.heroNav a {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+  font-weight: 600;
+}
+
+.heroNav a:hover {
+  color: var(--accent-primary);
+}
+
+.socialIcons {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.socialIcons a {
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.socialIcons a:hover {
+  color: var(--accent-primary);
+}
+
+.scrollDown {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-secondary);
+  animation: bounce 2s infinite;
+  opacity: 0.8;
+  transition: color 0.2s ease;
+}
+
+.scrollDown:hover {
+  color: var(--accent-primary);
+  opacity: 1;
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Split Layout Styles */
+/* Split Layout Styles */
+.hero,
+.section,
+.contactSection {
+  height: 100vh;
+  /* Strict sizing */
+  width: 100vw;
+  /* Strict full width */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 0 1rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* Force stop at each section */
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  /* Prevent spillover */
   background: radial-gradient(circle at center, rgba(109, 40, 217, 0.15) 0%, transparent 70%);
 }
 
-.title {
-  margin-bottom: 1.5rem;
-}
-
-.name {
-  background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.subtitle {
-  font-size: 1.5rem;
-  color: var(--text-secondary);
-  margin-bottom: 3rem;
-  max-width: 600px;
-}
-
-.ctaGroup {
+/* Inner Content Styles */
+.heroContent {
   display: flex;
-  gap: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  flex-grow: 1;
 }
 
-.about p {
-  max-width: 800px;
+.title {
+  font-size: 8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.heroNav {
+  position: absolute;
+  top: 3rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  z-index: 10;
+}
+
+.heroNav a {
+  color: var(--text-primary);
   font-size: 1.25rem;
+  transition: color 0.2s ease;
+  font-weight: 600;
+}
+
+.heroNav a:hover {
+  color: var(--accent-primary);
+}
+
+.socialIcons {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.socialIcons a {
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.socialIcons a:hover {
+  color: var(--accent-primary);
+}
+
+.scrollDown {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-secondary);
+  animation: bounce 2s infinite;
+  opacity: 0.8;
+  transition: color 0.2s ease;
+}
+
+.scrollDown:hover {
+  color: var(--accent-primary);
+  opacity: 1;
+}
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+.splitLayout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.leftPane {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid transparent;
+  /* Minimalist, so invisible */
+}
+
+.leftPane h2 {
+  font-size: 5rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.rightPane {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  /* Align content to start of right pane */
+  padding: 4rem;
+}
+
+.scrollableContent {
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 100%;
+  padding-right: 1rem;
+}
+
+/* Custom Scrollbar for inner content */
+.scrollableContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollableContent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollableContent::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.papersGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1400px) {
+  .papersGrid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+}
+
+.contactInfo {
+  font-size: 1.5rem;
+  text-align: left;
+}
+
+.contactInfo p {
+  margin-bottom: 2rem;
+}
+
+.contactInfo a {
+  color: var(--text-primary);
+  text-decoration: none;
+  /* No underline */
+}
+
+.contactInfo a:hover {
+  text-decoration: none;
+  /* Keep it clean on hover too, or maybe just slight color change if desired, but user said 'normal text' */
+  cursor: text;
+  /* If they want it to look like normal text completely? No, it's still a link. Let's keep pointer but remove underline style */
+  cursor: pointer;
+  color: var(--text-primary);
+  /* Keep color same or maybe let hover effect stay? User said 'look like normal text'. I will make it subtle. */
 }

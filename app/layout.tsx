@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import { Open_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const openSans = Open_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-open-sans",
 });
 
 export const metadata: Metadata = {
-  title: "My Personal Website",
-  description: "A showcase of my projects, resume, and goals.",
+  title: "Paige Zhu's Website",
+  description: "Personal Website",
 };
 
 export default function RootLayout({
@@ -26,12 +19,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Navbar />
-        <main style={{ minHeight: 'calc(100vh - var(--nav-height) - 100px)' }}>
+      <body className={`${openSans.variable} antialiased`}>
+        <main>
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ const Footer = () => {
     return (
         <footer className={styles.footer}>
             <div className="container">
-                <p>&copy; {new Date().getFullYear()} My Personal Website. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} Paieg Zhu. All rights reserved.</p>
             </div>
         </footer>
     );
