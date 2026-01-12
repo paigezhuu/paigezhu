@@ -1,0 +1,43 @@
+.homeContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 1rem;
+  background: radial-gradient(circle at center, rgba(109, 40, 217, 0.15) 0%, transparent 70%);
+}
+
+.title {
+  margin-bottom: 1.5rem;
+}
+
+.name {
+  background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.about p {
+  max-width: 800px;
+  font-size: 1.25rem;
+}

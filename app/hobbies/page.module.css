@@ -1,0 +1,71 @@
+.section {
+    margin-bottom: 4rem;
+}
+
+.bookGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.bookCard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.bookCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-primary);
+}
+
+.bookHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.bookTitle {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.rating {
+    color: #fbbf24;
+    /* Amber/Gold for stars */
+    font-size: 1.2rem;
+}
+
+.author {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.thoughts {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.hobbyList {
+    list-style: none;
+    font-size: 1.1rem;
+}
+
+.hobbyList li {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.hobbyList li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+}
