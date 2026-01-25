@@ -11,7 +11,7 @@ const Navbar = () => {
                 <ul className={styles.navLinks}>
                     <li><Link href="/">Home</Link></li>
                     <li><Link href="#projects">Projects</Link></li>
-                    <li><a href="https://docs.google.com/document/d/1H9Y3saiHo2hNt4Pu0a9lY4JmMTR4gUapVKGa6yjPWA4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                    <li><a href="https://drive.google.com/file/d/1xqqFGLi8CiEhyfyKhaWb_Cv-BY6_GxrA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></li>
                 </ul>
             </div>
         </nav>
