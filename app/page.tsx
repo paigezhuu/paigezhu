@@ -42,7 +42,7 @@ export default function Home() {
           <a href="#about">about</a>
           <a href="#projects">projects</a>
           <a href="#contact">contact</a>
-          <a href="https://drive.google.com/file/d/1rDjQTfTo6fg1HA-VfVKwQ5H01WrQIA-4/view?usp=sharing" target="_blank" rel="noopener noreferrer">resume</a>
+          <a href="https://drive.google.com/file/d/1xqqFGLi8CiEhyfyKhaWb_Cv-BY6_GxrA/view?usp=sharing" target="_blank" rel="noopener noreferrer">resume</a>
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>
